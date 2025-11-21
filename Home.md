@@ -24,3 +24,11 @@ Pour ce projet nous auront donc besoin :
 Voici un schéma très simplifié : 
 
 <img width="768" height="512" alt="Schéma arduino2" src="https://github.com/user-attachments/assets/287303c9-9391-4346-8db8-c42c83e65240" />
+
+
+Voici un diagramme plus précis des liens entre les différents éléments : 
+
+
+
+<img width="630" height="389" alt="Diagramme_capteur_vivant4" src="https://github.com/user-attachments/assets/99e0d0d2-8c26-495a-86ee-fcc7fce9e6e5" />
+
