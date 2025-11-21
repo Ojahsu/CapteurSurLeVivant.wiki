@@ -28,7 +28,7 @@ Voici un schéma très simplifié :
 
 Voici un diagramme plus précis des liens entre les différents éléments : 
 
-
-
 <img width="630" height="389" alt="Diagramme_capteur_vivant4" src="https://github.com/user-attachments/assets/99e0d0d2-8c26-495a-86ee-fcc7fce9e6e5" />
 
+
+Maintenant nous allons parler des branchements électriques de chaque composants. 
