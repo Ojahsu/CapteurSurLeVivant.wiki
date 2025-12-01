@@ -1,4 +1,3 @@
-Welcome to the CapteurSurLeVivant wiki!# 
 # Rapport sur l'utilisation d'un lecteur de carte RFID
 
 ## Introduction
