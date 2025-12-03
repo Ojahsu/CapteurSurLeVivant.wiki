@@ -1,5 +1,3 @@
-# Rapport sur l'utilisation d'un lecteur de carte RFID
-
 ## Introduction
 
 Dans ce rapport nous allons voir comment utiliser (brancher, coder...) un lecteur de carte RFID accompagné d'un buzzer et de deux leds. Lorsque le lecteur détectera une carte, la led s'allumera en vert et le buzzer sonnera. Sinon, la led est allumé en rouge et le buzzer restera silencieux. Nous allons également utiliser node-red qui nous permettra d'afficher facilement un petit site internet qui nous informera si notre compte est connecté.
