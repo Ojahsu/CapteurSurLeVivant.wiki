@@ -48,7 +48,7 @@ Pour réaliser ce projet vous aurez besoin des composants suivants :
 
 Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi que sur les tableaux de branchements associé. Le montage devrait ressembler quelque chose dans le style de [l'image d'introduction](#Introduction).
 
-<img width="1172" height="1078" alt="Schéma arduino" src="https://github.com/user-attachments/assets/c01e025d-58eb-4c8b-8836-133312252612" />
+<img width="1078" height="1078" alt="Schéma arduino" src="https://github.com/user-attachments/assets/c01e025d-58eb-4c8b-8836-133312252612" />
 
 ### Joy-it RFID-RC522 : 
 
