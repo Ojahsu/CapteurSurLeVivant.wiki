@@ -6,7 +6,7 @@ Dans ce rapport nous allons voir comment utiliser (brancher, coder...) un lecteu
 
 Voici une photo récapitulative des élements : 
 
-<img width="5305" height="2350" alt="Frame 53 (1)" src="https://github.com/user-attachments/assets/ad504530-c4e8-4d08-abe9-5ab6edd1612a" />
+<img width="5305" height="2350" alt="Image de présentation" src="https://github.com/user-attachments/assets/0a5c12c0-cef2-4642-ae36-0321f83f33f1" />
 
 ## Aperçu du projet 
 
