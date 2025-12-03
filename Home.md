@@ -6,8 +6,7 @@ Dans ce rapport nous allons voir comment utiliser (brancher, coder...) un lecteu
 
 Voici une photo récapitulative des élements : 
 
-//mettre une photo des branchements, du code, et du site node red.
-
+<img width="5305" height="2350" alt="Frame 53 (1)" src="https://github.com/user-attachments/assets/ad504530-c4e8-4d08-abe9-5ab6edd1612a" />
 
 ## Aperçu du projet 
 
@@ -31,3 +30,9 @@ Voici un diagramme plus précis des liens entre les différents éléments :
 
 
 Maintenant nous allons parler des branchements électriques de chaque composants. 
+
+## Prérequis
+
+## Composants
+
+## Code
