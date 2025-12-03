@@ -79,4 +79,33 @@ Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi q
 | GND            | GND            |
 | Signal         | Pin D5         |
 
-## Code
+## Code arduino
+
+## Broker MQTT
+
+Le module adruino permet d'alimenter un Broker MQTT sur 2 topics.
+
+## Node-red
+
+Un programme node-red est à l'écoute sur les topic du broker MQTT, Ce programme permet de faire un affichage dynamique en fonction de la carte scanné. Le script d'implémentation du flux node-red se trouve dans src/node-red/. Pour intégrer le flux node-red : voir annexes [Importer un flux node-red](#Importer-un-flux-node-red-et-initialisation).
+
+> TODO : Photo flux node-red
+
+# Annexes :
+
+## Importer un flux node-red et initialisation
+
+### Importation 
+1. Cliquer sur le menu burger en haut a droite 
+> TODO : photo menu burger
+2. Cliquer sur importer
+> TODO : photo importer
+3. Trouver le fichier source dans vos fichiers (Ex. C:User/ProjetArduino/CapteurSurLeVivant/src/node-red/flux.json)
+> TODO : photo dossiers
+
+### Initialisation
+1. Changer les adresse des broker MQTT
+   - Ouvrir
+   - Changer l'adresse
+
+> TODO : photo dossiers
