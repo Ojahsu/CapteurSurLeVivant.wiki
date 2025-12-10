@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 Dans ce rapport nous allons voir comment utiliser (brancher, coder...) un lecteur de carte RFID accompagné d'un buzzer et de deux leds. Lorsque le lecteur détectera une carte, la led s'allumera en vert et le buzzer sonnera. Sinon, la led est allumé en rouge et le buzzer restera silencieux. Nous allons également utiliser node-red qui nous permettra d'afficher facilement un petit site internet qui nous informera si notre compte est connecté.
 
@@ -6,7 +6,7 @@ Voici une photo récapitulative des élements :
 
 <img width="854" height="378" alt="Image d'introduction" src="https://github.com/user-attachments/assets/6c7d938e-9d51-485c-8cce-15dc4f732348" />
 
-## Aperçu du projet 
+# Aperçu du projet 
 
 Pour ce projet nous auront donc besoin : 
 
@@ -29,7 +29,9 @@ Voici un diagramme plus précis des liens entre les différents éléments :
 
 Maintenant nous allons parler des branchements électriques de chaque composants. 
 
-## Prérequis
+***
+
+# Prérequis
 
 ## Composants
 
@@ -79,7 +81,12 @@ Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi q
 | GND            | GND            |
 | Signal         | Pin D5         |
 
-## Code arduino
+***
+
+# Code arduino
+
+***
+# Gestion des données
 
 ## Broker MQTT
 
@@ -89,7 +96,35 @@ Le module adruino permet d'alimenter un Broker MQTT sur 2 topics.
 
 Un programme node-red est à l'écoute sur les topic du broker MQTT, Ce programme permet de faire un affichage dynamique en fonction de la carte scanné. Le script d'implémentation du flux node-red se trouve dans src/node-red/. Pour intégrer le flux node-red : voir annexes [Importer un flux node-red](#Importer-un-flux-node-red-et-initialisation).
 
-> TODO : Photo flux node-red
+<img width="2521" height="585" alt="mainFlux" src="https://github.com/user-attachments/assets/650237e1-d364-437c-a405-5a0d65b8ad60" />
+
+Plusieurs pages sont visible coté utilisateur, les voici : 
+
+### Page d'attente
+
+C'est la page présente lorsqu'aucun utilisateur n'a scanné de carte.
+
+<img width="363" height="548" alt="Attente" src="https://github.com/user-attachments/assets/0bc4457d-3d9a-4c3b-b296-7528d4dcc5f6" />
+
+### Page d'inscription
+
+C'est la page présente lorsqu'un utilisateur scanne une carte mais qu'il n'est pas connu du fichier user.json.
+
+<img width="606" height="576" alt="Inscriptionpng" src="https://github.com/user-attachments/assets/e460437d-ce95-44e3-9afa-431ca66a03ec" />
+
+### Page de bienvenue
+
+C'est la page présente lorsqu'un utilisateur scanne une carte et qu'il est déjà présent dans le fichier user.json. Sur cette page se trouvent également une jauge indiquant la fréquence cardiaque du capteur.
+
+<img width="615" height="572" alt="Bienvenue" src="https://github.com/user-attachments/assets/8f2c8a51-3ad9-42d2-b524-2061060e7c31" />
+
+### Page de déconnexion
+
+C'est la page qui s'affiche lorsqu'un utilisateur clique sur "Deconnexion" alors qu'il est présent sur la [page de bienvenue](#page-de-bienvenue). Cette page reste afficher pendant 3 secondes pour ensuite laisser place à la [la page d'attente](#page-dattente).
+
+<img width="423" height="708" alt="Déco" src="https://github.com/user-attachments/assets/40d9c8dc-fea8-4a37-b7d2-8eaff25f0f7b" />
+
+***
 
 # Annexes :
 
