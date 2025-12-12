@@ -52,6 +52,12 @@ Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi q
 
 <img width="1078" height="1078" alt="Schéma arduino" src="https://github.com/user-attachments/assets/c01e025d-58eb-4c8b-8836-133312252612" />
 
+### Pins :
+
+<table style="border: none;">
+<tr>
+<td valign="top">
+
 ### Joy-it RFID-RC522 : 
 
 | Pin du module  | Pin arduino    |
@@ -65,6 +71,9 @@ Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi q
 | NSS            | Pin D10        |
 | IRQ            | -              |
 
+</td>
+<td valign="top">
+
 ### Joy-it Heart Sensor : 
 
 | Pin du module  | Pin arduino    |
@@ -73,6 +82,9 @@ Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi q
 | GND            | GND            |
 | Signal         | Pin A0         |
 
+</td>
+<td valign="top">
+
 ### Buzzer Keyes 8002 : 
 
 | Pin du module  | Pin arduino    |
@@ -80,6 +92,10 @@ Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi q
 | VCC            | 5v             |
 | GND            | GND            |
 | Signal         | Pin D5         |
+
+</td>
+</tr>
+</table>
 
 ***
 
@@ -90,7 +106,26 @@ Pour monter le circuit, vous pouvez vous baser sur le schéma ci-dessous ainsi q
 
 ## Broker MQTT
 
-Le module adruino permet d'alimenter un Broker MQTT sur 2 topics.
+### Présentation
+
+Un **broker MQTT** est un serveur central qui joue le rôle d'intermédiaire de messagerie entre des appareils connectés. Il fonctionne selon un système de publication/abonnement : les appareils émetteurs envoient des messages sur des sujets (topics) au broker, qui les redistribue automatiquement à tous les appareils abonnés à ces sujets. Léger et efficace, le broker MQTT est particulièrement utilisé dans l'Internet des Objets (IoT) car il peut gérer des milliers de connexions simultanées avec une faible consommation de bande passante.
+
+### Topics utilisés
+
+Le projet utilise **2 topics** pour organiser la communication :
+
+| Topic | Description | Type | Format des données |
+|-------|-------------|------|-------------------|
+| `homeTrainerCastres/Groupe1-C/RFID` | Permet de récupérer l'UID de la carté qui à été scanné par l'utilisateur | Subscriber | JSON |
+| `homeTrainerCastres/Groupe1-C/TONE` | Permet l'envoie d'un signal pour l'émission d'un son sur le buzzer | Publisher | JSON |
+| `homeTrainerCastres/Groupe1-C/HEARTBEAT` | Permet de récupérer la fréquence cardiaque d'un utilisateur pour alimenter la jauge de suivi | Subscriber | JSON |
+
+### Configuration
+
+- **Adresse** : `[adresse:port]`
+- **Protocole** : MQTT v3.1.1 / v5.0
+- **Authentification** : Non
+
 
 ## Node-red
 
