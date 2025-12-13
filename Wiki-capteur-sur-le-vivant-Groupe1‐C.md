@@ -206,13 +206,6 @@ Un **broker MQTT** (Message Queuing Telemetry Transport) est un serveur central 
 3. Les appareils **abonnés** (subscribers) reçoivent automatiquement tous les messages des topics auxquels ils sont abonnés
 4. Un appareil peut être à la fois publisher et subscriber
 
-**Avantages du MQTT** :
-- **Légèreté** : Protocole très peu gourmand en bande passante (quelques octets par message)
-- **Fiabilité** : Système de qualité de service (QoS) garantissant la livraison des messages
-- **Scalabilité** : Peut gérer des milliers de connexions simultanées
-- **Bidirectionnel** : Communication dans les deux sens entre appareils
-- **Découplage** : Les émetteurs et récepteurs n'ont pas besoin de se connaître mutuellement
-
 Dans notre projet, le broker MQTT fait le lien entre l'Arduino (qui publie les données des capteurs) et Node-RED (qui les consomme et les affiche).
 
 ### Topics utilisés
@@ -308,8 +301,16 @@ Cette page s'affiche automatiquement lorsqu'un utilisateur scanne une carte RFID
 L'enregistrement ajoute une entrée dans `users.json` au format :
 ```json
 {
-  "uid": "A1:B2:C3:D4",
-  "firstName": "Jean",
-  "lastName": "Dupont",
-  "registrationDate": "2024-01-15T10:30:00Z"
+  "users": [
+    {
+      "nom": "PINOT",
+      "prenom": "Léa",
+      "UID": "04856715369885"
+    }
+  ]
 }
+```
+
+# Annexes : 
+
+## Importer un flux node-red
