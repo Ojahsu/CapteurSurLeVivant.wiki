@@ -10,7 +10,7 @@ Ce projet illustre parfaitement les principes de l'Internet des Objets (IoT) en 
 
 Voici une photo récapitulative des élements : 
 
-<img width="854" height="378" alt="Image d'introduction" src="https://github.com/user-attachments/assets/6c7d938e-9d51-485c-8cce-15dc4f732348" />
+<img width="1150" height="509" alt="Image d'introduction" src="https://github.com/user-attachments/assets/a04c11ce-3d25-40d2-9757-ae5e531e48c3" />
 
 # Aperçu du projet 
 
@@ -58,14 +58,14 @@ Dans les sections suivantes, nous détaillerons les branchements électriques pr
 
 Pour réaliser ce projet vous aurez besoin des composants suivants. Les prix indiqués sont approximatifs et peuvent varier selon les fournisseurs :
 
-| Module                | Tarif            | Documentation    |
-| :-------------        | :--------------- | :--------------- |
-| Arduino R4 Wifi       | ~ 30€            | [Docs Arduino](https://docs.arduino.cc/hardware/uno-r4-wifi/) |
-| Joy-it RFID-RC522     | ~ 8€             | [Docs Joy-it](https://joy-it.net/en/products/sbc-rfid-rc522)  |
-| Keyes 8002            | ~ 10€            | Aucune documentation officielle |
-| Joy-it KY-039         | ~ 6€             | [Docs Joy-it](https://joy-it.net/en/products/sen-ky039hs)     |
-| Fils (~20/25)         | ~ 2€             | Câbles de connexion standards   |
-| Résistances (2 × 220Ω) | ~ 2€            | Résistances 1/4W standards      |
+| Module                | Tarif            | Type             | Documentation    |
+| :-------------        | :--------------- | :--------------- | :--------------- |
+| Arduino R4 Wifi       | ~ 30€            | Carte arduino    | [Docs Arduino](https://docs.arduino.cc/hardware/uno-r4-wifi/) |
+| Joy-it RFID-RC522     | ~ 8€             | Lecteur RFID     | [Docs Joy-it](https://joy-it.net/en/products/sbc-rfid-rc522)  |
+| Keyes 8002            | ~ 10€            | Buzzer           | Aucune documentation officielle |
+| Joy-it KY-039         | ~ 6€             | Capteur de pouls | [Docs Joy-it](https://joy-it.net/en/products/sen-ky039hs)     |
+| Fils (~20/25)         | ~ 2€             | Fils             | Câbles de connexion standards   |
+| Résistances (2 × 220Ω) | ~ 2€            | Résistances      | Résistances 1/4W standards      |
 
 **Budget total estimé : ~58€**
 
@@ -75,7 +75,7 @@ Pour réaliser ce projet vous aurez besoin des composants suivants. Les prix ind
 
 Le schéma ci-dessous présente l'intégralité du câblage à réaliser. Prenez le temps de bien l'étudier avant de commencer le montage. Il est recommandé de procéder composant par composant en vérifiant chaque connexion avant de passer au suivant. Le montage final devrait ressembler à [l'image d'introduction](#Introduction).
 
-<img width="1078" height="1078" alt="Schéma arduino" src="https://github.com/user-attachments/assets/c01e025d-58eb-4c8b-8836-133312252612" />
+<img width="1216" height="905" alt="Schéma des branchements" src="https://github.com/user-attachments/assets/5ad2c87e-d41b-48a3-bd33-fcfa2228d67d" />
 
 ### Détails des connexions par module
 
