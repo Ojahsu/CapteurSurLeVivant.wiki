@@ -10,7 +10,7 @@ Ce projet illustre parfaitement les principes de l'Internet des Objets (IoT) en 
 
 Voici une photo récapitulative des élements : 
 
-<img width="1150" height="509" alt="Image d'introduction" src="https://github.com/user-attachments/assets/a04c11ce-3d25-40d2-9757-ae5e531e48c3" />
+<img width="100%" alt="Image d'introduction" src="https://github.com/user-attachments/assets/a04c11ce-3d25-40d2-9757-ae5e531e48c3" />
 
 # Aperçu du projet 
 
