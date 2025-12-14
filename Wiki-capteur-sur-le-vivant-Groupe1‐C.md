@@ -314,3 +314,9 @@ L'enregistrement ajoute une entrée dans `users.json` au format :
 # Annexes : 
 
 ## Importer un flux node-red
+
+<img width="374" height="202" alt="Frame 53" src="https://github.com/user-attachments/assets/b550f608-4160-4a28-91bf-bf314975b5e9" />
+
+<img width="261" height="504" alt="Frame 56" src="https://github.com/user-attachments/assets/0014f3ef-61f2-4afe-b314-f6a98d7b8eba" />
+
+<img width="645" height="545" alt="Frame 57" src="https://github.com/user-attachments/assets/8b19a5d4-1781-4a9e-8096-d5e69a93eaf0" />
