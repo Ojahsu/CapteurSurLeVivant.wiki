@@ -8,7 +8,7 @@ Au-delà du simple contrôle d'accès, nous intégrons également un capteur de 
 
 Ce projet illustre parfaitement les principes de l'Internet des Objets (IoT) en combinant capteurs, actionneurs et interface utilisateur dans un système cohérent et fonctionnel.
 
-Voici une photo récapitulative des élements : 
+Voici une photo récapitulative des éléments : 
 
 <img width="100%" alt="Image d'introduction" src="https://github.com/user-attachments/assets/a04c11ce-3d25-40d2-9757-ae5e531e48c3" />
 
@@ -315,8 +315,16 @@ L'enregistrement ajoute une entrée dans `users.json` au format :
 
 ## Importer un flux node-red
 
+Pour importer un flux Node-red, clique en haut à droite de votre écran sur le menu burger (Les trois barres superposées)
+
 <img width="374" height="202" alt="Frame 53" src="https://github.com/user-attachments/assets/b550f608-4160-4a28-91bf-bf314975b5e9" />
+
+Ensuite cliquez sur l'onglet d'import de flux "Importer"
 
 <img width="261" height="504" alt="Frame 56" src="https://github.com/user-attachments/assets/0014f3ef-61f2-4afe-b314-f6a98d7b8eba" />
 
+Enfin, cliquez sur l'encart "Sélectionnera un fichier à importer".
+
 <img width="645" height="545" alt="Frame 57" src="https://github.com/user-attachments/assets/8b19a5d4-1781-4a9e-8096-d5e69a93eaf0" />
+
+Vous n'aurais plus qu'à naviguer dans vos dossiers pour retrouver le dossier Github du projet que fous aurez au préalable cloner. Ainsi vous pourrez, sélectionner à l'intérieur du dossier "src" le fichier flux.json 
