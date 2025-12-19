@@ -232,7 +232,7 @@ Le script d'implémentation complet du flux Node-RED se trouve dans le dossier `
 
 ### Architecture du flux
 
-<img width="2521" height="585" alt="mainFlux" src="https://github.com/user-attachments/assets/650237e1-d364-437c-a405-5a0d65b8ad60" />
+<img width="100%" alt="mainFlux" src="https://github.com/user-attachments/assets/650237e1-d364-437c-a405-5a0d65b8ad60" />
 
 Ce flux Node-RED est organisé en plusieurs sections fonctionnelles :
 
