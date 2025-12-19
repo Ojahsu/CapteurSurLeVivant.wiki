@@ -146,49 +146,30 @@ Le code Arduino est organisé en plusieurs sections principales qui gèrent les 
 
 ### 1. Initialisation et bibliothèques
 
-Le programme utilise plusieurs bibliothèques essentielles :
-- **MFRC522** : Pour la communication avec le lecteur RFID
-- **WiFiS3** : Pour la connexion WiFi de l'Arduino R4
-- **ArduinoMqttClient** : Pour la communication MQTT
-- **ArduinoJson** : Pour formater les données en JSON
+Pour le bon fonctionnement du programme, il est important d'importer les libraires suivantes : 
 
-### 2. Gestion du RFID
+```cpp
+#include <Arduino.h>
+#include <SPI.h>
+#include <MFRC522.h>
+#include <PubSubClient.h>
+#include <WiFi.h>
+```
 
-Cette section gère la lecture des cartes RFID :
-- Détection de présence d'une carte
-- Lecture de l'UID (Unique Identifier)
-- Publication de l'UID sur le topic MQTT approprié
-- Activation du feedback (LED verte + buzzer) en cas de carte reconnue
+Enfin il est nécessaire de modifier les valeurs pour les variables suivante : 
 
-### 3. Monitoring cardiaque
+```cpp
+// WiFi settingsconst char *ssid = "NOM_DU_RESEAU_WIFI"; // Nom de votre réseau WIFI
+const char *password = "NOM_DU_MOT_DE_PASSE_WIFI"; // Mot de passe de votre réseau WIFI
 
-Le capteur de fréquence cardiaque fonctionne en continu :
-- Lecture analogique sur le pin A0
-- Filtrage du signal pour éliminer le bruit
-- Calcul du BPM (battements par minute)
-- Publication périodique des données sur MQTT
-
-### 4. Communication MQTT
-
-Le système maintient une connexion permanente avec le broker MQTT :
-- Connexion au broker au démarrage
-- Gestion des reconnexions en cas de perte de signal
-- Publication des données au format JSON
-- Abonnement aux topics de commande (ex: déclenchement du buzzer)
-
-### 5. Feedback utilisateur
-
-Les LEDs et le buzzer fournissent un retour immédiat :
-- **LED verte** : Allumée lors d'un accès autorisé
-- **LED rouge** : Allumée par défaut ou en cas d'accès refusé
-- **Buzzer** : Émet un son lors de la validation d'une carte
-
-## Points clés du code
-
-- La fréquence d'échantillonnage du capteur cardiaque est optimisée pour obtenir des mesures précises
-- Un système de timeout évite les blocages en cas de problème de connexion
-- Les données JSON sont structurées de manière cohérente pour faciliter le traitement côté Node-RED
-- Le code gère les cas d'erreur (WiFi déconnecté, MQTT inaccessible, etc.)
+// MQTT Broker settings
+const char *mqtt_broker = "broker.emqx.io"; // Adresse du broker MQTT
+const char *mqtt_topic_mac = "homeTrainerCastres/Group1-C/MAC"; // Complément d'adresse Topic #1 pour l'envoi de l'adresse MAC
+const char *mqtt_topic_rfid = "homeTrainerCastres/Group1-C/RFID"; // Complément d'adresse Topic #2 pour l'envoi de l'UID lu par le capteur RFID
+const char *mqtt_topic_heartbeat = "homeTrainerCastres/Group1-C/HEARTBEAT"; // Complément d'adresse Topic #3 pour l'envoi de la fréquence cardiaque
+const char *mqtt_tone = "homeTrainerCastres/Group1-C/TONE"; // Complément d'adresse Topic #4 pour la réception de l'activation du buzzer
+const int mqtt_port = 1883; // Port du broker
+```
 
 ***
 
@@ -214,8 +195,8 @@ Le projet utilise **3 topics** distincts pour organiser la communication. Chaque
 
 | Topic | Description | Type | Format des données | Fréquence d'envoi |
 |-------|-------------|------|-------------------|-------------------|
-| `homeTrainerCastres/Groupe1-C/RFID` | Transmet l'UID complet de la carte RFID scannée pour identification de l'utilisateur | Publisher | JSON : `{"uid": "A1:B2:C3:D4"}` | À chaque scan |
-| `homeTrainerCastres/Groupe1-C/TONE` | Commande le déclenchement du buzzer avec différentes tonalités possibles (succès, erreur) | Subscriber | JSON : `{"tone": 1000, "duration": 200}` | Sur événement |
+| `homeTrainerCastres/Groupe1-C/RFID` | Transmet l'UID complet de la carte RFID scannée pour identification de l'utilisateur | Publisher | JSON : `{"uid": "04856715369885"}` | À chaque scan |
+| `homeTrainerCastres/Groupe1-C/TONE` | Commande le déclenchement du buzzer avec différentes tonalités possibles (succès, erreur) | Subscriber | JSON : `{"LOW"}` | Sur événement |
 | `homeTrainerCastres/Groupe1-C/HEARTBEAT` | Envoie la fréquence cardiaque mesurée en temps réel pour le monitoring de l'utilisateur | Publisher | JSON : `{"bpm": 75, "timestamp": 1234567890}` | Toutes les 2 secondes |
 
 **Structure de l'arborescence des topics** :
@@ -227,14 +208,11 @@ Cette organisation hiérarchique facilite la gestion des droits d'accès et le f
 
 ### Configuration
 
-- **Adresse** : `broker.example.com:1883` *(à adapter selon votre installation)*
-- **Protocole** : MQTT v3.1.1
-- **Authentification** : Non (pour ce projet de démonstration)
-- **QoS** : Niveau 0 (at most once) - suffisant pour nos cas d'usage
-- **Retain** : Désactivé sur tous les topics
-- **Keep Alive** : 60 secondes (l'Arduino envoie un ping toutes les 60s pour maintenir la connexion)
+- **Serveur** : `broker.example.com:1883` *(à adapter selon votre installation)*
+- **Action** : S'abonner à un seul sujet *(à adapter)*
+- **QoS** : Niveau 2
 
-**Note de sécurité** : Dans un environnement de production, il est fortement recommandé d'activer l'authentification par login/mot de passe et d'utiliser le protocole MQTTS (MQTT over TLS) pour chiffrer les communications.
+**Note de sécurité** : Dans un environnement de production, il est fortement recommandé d'activer l'authentification par login/mot de passe et d'utiliser le protocole MQTTS.
 
 ## Node-RED
 
@@ -247,7 +225,6 @@ Node-RED est un outil de programmation visuelle open-source, particulièrement a
 - **Nœuds de fonction** : Pour traiter et transformer les données JSON
 - **Nœuds de stockage** : Pour gérer le fichier `users.json` contenant les utilisateurs enregistrés
 - **Nœuds Dashboard** : Pour créer l'interface web interactive
-- **Nœuds de temporisation** : Pour gérer les timeouts et transitions entre pages
 
 Le programme Node-RED fonctionne en continu, à l'écoute des topics MQTT. Dès qu'un message arrive (carte scannée, nouveau battement cardiaque), il déclenche automatiquement les traitements appropriés et met à jour l'interface utilisateur en temps réel.
 
@@ -261,9 +238,8 @@ Ce flux Node-RED est organisé en plusieurs sections fonctionnelles :
 
 1. **Zone de réception MQTT** (gauche) : Nœuds MQTT In écoutant les 3 topics
 2. **Zone de traitement** (centre) : Fonctions JavaScript traitant les données reçues
-3. **Zone de gestion utilisateur** (centre-haut) : Vérification de l'existence de l'utilisateur dans le fichier JSON
+3. **Zone de formulaire d'inscription** (centre-haut) : Reset les champs du formulaire
 4. **Zone d'interface** (droite) : Nœuds Dashboard générant les pages web
-5. **Zone de temporisation** (bas) : Gestion des délais et transitions automatiques
 
 **Logique principale** :
 - Une carte est scannée → Recherche de l'UID dans `users.json`
@@ -273,7 +249,7 @@ Ce flux Node-RED est organisé en plusieurs sections fonctionnelles :
 
 ### Interface utilisateur
 
-L'interface web générée par Node-RED propose plusieurs pages adaptées au contexte. Elle est accessible via un navigateur à l'adresse `http://[IP-DE-VOTRE-SERVEUR]:1880/ui`.
+L'interface web générée par Node-RED propose plusieurs pages adaptées au contexte. Elle est accessible via un navigateur à l'adresse `127.0.0.1:1880/dashboard/page1`.
 
 #### Page d'attente
 
@@ -310,6 +286,29 @@ L'enregistrement ajoute une entrée dans `users.json` au format :
   ]
 }
 ```
+
+#### Page authentifiée
+
+Cette page s'affiche automatiquement lorsqu'un utilisateur scanne une carte RFID dont l'UID est enregistré dans le fichier `users.json`.
+
+<img width="615" height="572" alt="Bienvenue" src="https://github.com/user-attachments/assets/78479e11-f7cc-4076-bdc9-ae5481926bdb" />
+
+**Éléments affichés** :
+- Message de bienvenue
+- Numéro de la carte scannée
+- Jauge de fréquence cardiaque
+- Bouton de déconnexion
+
+#### Page de déconnexion
+
+Cette page s'affiche automatiquement lorsqu'un utilisateur se déconnecte. Cette page s'affiche pour une durée de 3s avant de renvoyer vers la page d'attente.
+
+<img width="423" height="708" alt="Déco" src="https://github.com/user-attachments/assets/8a8f284b-fb01-4a91-b68e-f4b82ea29fec" />
+
+**Éléments affichés** :
+- Messages de déconnexion
+- Raison de la déconnexion
+- Remerciement
 
 # Annexes : 
 
