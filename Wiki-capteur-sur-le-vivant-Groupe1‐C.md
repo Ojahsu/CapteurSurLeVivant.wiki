@@ -44,7 +44,8 @@ Le système repose sur une architecture modulaire où chaque composant remplit u
 
 Voici un diagramme plus détaillé illustrant les interactions entre les différents éléments : 
 
-<img width="630" height="389" alt="Diagramme_capteur_vivant4" src="https://github.com/user-attachments/assets/99e0d0d2-8c26-495a-86ee-fcc7fce9e6e5" />
+<img width="50%" alt="Atout Majeur Concept (1)" src="https://github.com/user-attachments/assets/deec4c1f-b37d-4ca2-b8c5-5d81fcd17469" />
+
 
 Les flèches de ce diagramme montrent le flux de données : l'Arduino collecte les informations des capteurs, les publie sur le broker MQTT, qui les redistribue à Node-RED pour traitement et affichage. Les commandes (comme le déclenchement du buzzer) suivent le chemin inverse.
 
