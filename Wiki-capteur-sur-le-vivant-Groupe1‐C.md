@@ -157,7 +157,7 @@ Pour le bon fonctionnement du programme, il est important d'importer les librair
 #include <WiFi.h>
 ```
 
-Enfin il est nécessaire de modifier les valeurs pour les variables suivante : 
+Il est également nécessaire de modifier les valeurs pour les variables suivante : 
 
 ```cpp
 // WiFi settingsconst char *ssid = "NOM_DU_RESEAU_WIFI"; // Nom de votre réseau WIFI
@@ -171,6 +171,8 @@ const char *mqtt_topic_heartbeat = "homeTrainerCastres/Group1-C/HEARTBEAT"; // C
 const char *mqtt_tone = "homeTrainerCastres/Group1-C/TONE"; // Complément d'adresse Topic #4 pour la réception de l'activation du buzzer
 const int mqtt_port = 1883; // Port du broker
 ```
+
+Enfin il faut créer le fichier 'users.json' sur votre ordinateur dans votre dossier utilisateur. Ex : "C:\Users\jsix"
 
 ***
 
