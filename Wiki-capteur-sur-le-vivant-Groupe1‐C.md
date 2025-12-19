@@ -75,7 +75,7 @@ Pour réaliser ce projet vous aurez besoin des composants suivants. Les prix ind
 
 Le schéma ci-dessous présente l'intégralité du câblage à réaliser. Prenez le temps de bien l'étudier avant de commencer le montage. Il est recommandé de procéder composant par composant en vérifiant chaque connexion avant de passer au suivant. Le montage final devrait ressembler à [l'image d'introduction](#Introduction).
 
-<img width="1216" height="905" alt="Schéma des branchements" src="https://github.com/user-attachments/assets/5ad2c87e-d41b-48a3-bd33-fcfa2228d67d" />
+<img width="100%" alt="Schéma des branchements" src="https://github.com/user-attachments/assets/5ad2c87e-d41b-48a3-bd33-fcfa2228d67d" />
 
 ### Détails des connexions par module
 
