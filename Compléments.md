@@ -1,0 +1,9 @@
+# Eléments complémentaires : 
+
+- Projet Home Trainer : Comment votre montage peut-il s'intégrer dans le projet plus global de Home Trainer ? Dans quelle mesure devra-t-il être adapté ?
+- Ouverture : réflexion sur les futures améliorations possibles et les défis à relever.
+- Critique : qu'est-ce qui aurait pu être fait autrement, quelles sont les limites du système, etc.
+
+Pour remettre un peu de contexte, notre projet Home trainer consiste à évaluer et mesurer des efforts physiques produits par des étudiants. Notre cible sera principalement les étudiants asthmatiques afin de les aider à maitriser leur pratique du sport, et donc, leur asthme. Notre montage, pour rappel, un lecteur de carte RFID et un capteur de fréquence cardiaque, pourront parfaitement s’intégrer dans notre projet. En effet, pour connaitre l’évolution de la fréquence cardiaque et l’asthme d’un étudiant il faut avoir la possibilité de stocker ses données, et quoi de mieux, qu’un compte personnalisé lié aux cartes étudiantes. 
+Les cartes étudiantes ont chacune un « numéro d’identité ». Ce numéro est récupéré lors de la lecture de carte, ce qui permet aux étudiants de se créer un compte lors de la première utilisation, ou, de se connecter sans identifiants/mot de passe, simplement en scannant la carte. De plus, un signal sonore et un signal lumineux s’activent lorsque la connexion à réussi, ou, échoué. Ce système sonore facilite la compréhension des étapes de connexion et attire l’attention (comme lorsque l’on paye par carte, que le paiement soit accepté ou refuser, on le sait tout de suite sans même regarder l’écran).
+Au niveau des adaptations, il faudrait ajouter une base de données en ligne qui stocke les informations de connexion. De plus, il faudrait que l’on rajoute la possibilité de se connecter avec un identifiant et un mot de passe dans le cas où un étudiant oublierait ou perdrais sa carte étudiante.
